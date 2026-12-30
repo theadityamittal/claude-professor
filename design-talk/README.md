@@ -30,37 +30,55 @@ Or just say it: "help me design the system before I write code".
 What happens next:
 
 1. **Problem.** A few short questions, then a playback with what's in and out of scope.
-2. **Decisions.** At most four. For the one or two that matter most, you say what you'd do first. If your idea breaks, you see the exact order of events where it breaks, and you fix it.
-3. **Review.** It checks the design against a list of common failures (double taps, retries, late events, moving existing data, a way back) and shows you the findings that change something.
-4. **Doc.** `docs/design/<name>.md`, two or three pages: requirements, a diagram, the data model, decisions with alternatives, failures, and a build order with checks.
+2. **Decisions.** About four. For the one or two that matter most, you say what you'd do first. If your idea breaks, you see the exact order of events where it breaks, and you fix it.
+3. **Review.** It checks the design against a list of common failures (double taps, retries, late events, moving existing data, a way back) and shows you the findings that change something. Then it lists what it assumed and asks which are wrong.
+4. **Doc.** `docs/design/<name>.md`, two to four pages: requirements, a diagram, the data model, decisions with alternatives, failures, and a build order with checks.
 
 A small change to an existing project skips all that: one message with one design, and a yes. If you're in a hurry, say "you decide" and it stops asking what you'd do.
 
 ## What it costs
 
-The whole plugin is one instruction file of about 1,500 tokens, loaded when you start a design. There are no scripts, hooks, servers or background agents, and nothing is stored except the doc it writes in your project.
+The whole plugin is one instruction file of about 1,700 tokens, loaded when you start a design. There are no scripts, hooks, servers or background agents, and nothing is stored except the doc it writes in your project.
 
 ## How it was tested
 
-I compared it with plain Claude Code in plan mode on six projects: payment webhooks, a canteen app, a support assistant, notifications, stock for a chain of pharmacies, and a supplier price import. In every session a model played both sides. The one playing the user held facts and wrong beliefs that it only revealed when asked. Two graders then ranked the designs without knowing which tool made them.
+Every session below was simulated: a model played the assistant, and another played the user, holding facts and wrong beliefs that it only revealed when they came up. **No real users have been measured yet.** The comparison is always plain Claude Code in plan mode.
 
-| | Design Talk | Plain plan mode |
-|---|---|---|
-| Sessions | 8 | 10 |
-| Design ranked higher, head to head | 25 of 28 | 3 of 28 |
-| Who, problem and scope settled before designing | 7 of 8 | 0 of 10 |
-| Wrong ideas that the user later reasoned about correctly | 17 of 24 | 4 of 30 |
-| User messages, on average | 11 | 6 |
-| Text shown to the user, in tokens | about 2,100 | about 2,200 |
-| Factual slips the graders found | 7 | 3 |
+### Harder projects, built and tested
 
-How to read this:
+Four projects: shift scheduling for clinics (new), plans and usage billing (existing code), shipping labels with an unreliable carrier (existing code), and one app split between two companies (existing code). For each, a separate model wrote about ten hidden facts, a requirement that arrives midway, a follow-up feature, and about 40 hidden tests that run against the finished service. The designs were then built and tested. The plan mode builder kept its whole conversation; the Design Talk builder got only the doc, in a fresh session.
 
-- It takes about five more messages than plan mode. That's the price of settling the problem first and letting you make the decisions.
-- I improved the instructions between rounds, using five of these projects. The supplier import was never used that way. There the designs ranked higher in 9 of 12 comparisons, so expect a smaller gap on your own project than the table shows.
-- Explaining more means more chances to be wrong. Three of the slips were about how MySQL locks rows. A line in the instructions now says to check instead of stating it, and I haven't measured whether that helps.
-- For small changes it ties with plain Claude Code.
-- No real users have been measured yet, and the sessions ran in a stand-in for Claude Code. If you try it, open an issue and say where it wasted your time.
+| | Design Talk 0.1 | Plain plan mode | No planning |
+|---|---|---|---|
+| Designs built | 12 | 12 | 4 |
+| Hidden checks passed | 474 of 477 | 467 of 477 | 140 of 159 |
+| Builds that passed every check | 9 | 7 | 1 |
+| Session preferred by a blind reviewer | 12 of 16 | 4 of 16 | |
+| Better conversation (2 ties) | 13 of 16 | 1 of 16 | |
+| Better design doc (5 ties) | 5 of 16 | 6 of 16 | |
+| Better build (6 ties) | 6 of 16 | 4 of 16 | |
+| User messages, on average | 13 | 9 | |
+| Words shown to the user | about 1,900 | about 2,600 | |
+| Words in the doc | about 1,500 | about 2,700 | |
+
+A follow-up feature added to 11 builds of each kind passed all of its own tests in the Design Talk builds, and in 9 of the 11 plan mode builds.
+
+What that says: talking first matters more than which tool you talk with. Design Talk's lead is in the conversation, where more wrong ideas get corrected and more of the reasons land. On the finished code the lead is small, and on the clinic project there was none.
+
+**What changed in 0.2.** The docs in 0.1 left a builder too much to guess, and it sometimes accepted a user's rule that breaks on a real case, such as counting every month as 30 days. It now tries such rules on a real case, lists its assumptions in the conversation instead of the doc, and is exact about refusals and limits. In four more sessions, two of them on an earlier wording of the doc section, reviewers preferred it in 3 of 4, and the builds passed 157 of 159 checks. Those sessions reused three of the four projects that the changes came from, so treat them as a check that nothing broke, not as proof. Docs for these big changes now run to about 2,000 words, over the target the instructions set.
+
+### Earlier: design docs only
+
+Six smaller projects, 8 sessions with Design Talk and 10 with plan mode, ranked by two blind graders. Design Talk's doc ranked higher in 25 of 28 comparisons, and in 9 of 12 on the one project that was never used to improve it. For small changes it tied with plain Claude Code.
+
+### Limits
+
+- Simulated users answer more patiently and more consistently than people do.
+- The reviewers were models too. The hidden tests are the firmer evidence. A shared helper and four of the tests turned out to reject reasonable designs, so I corrected them and re-ran both sides.
+- It asks for more of your messages: about four more than plan mode on the harder projects.
+- The sessions ran in a stand-in for Claude Code, on large models only. Smaller ones haven't been tried.
+
+If you use it, open an issue and say where it wasted your time.
 
 `evals/` has five cases for `claude plugin eval .`: a new project, a small change, a wrong idea, a user in a hurry, and an unrelated request that should be left alone. They call the model on your account. They pass the format check but have no recorded results yet.
 
@@ -69,6 +87,7 @@ How to read this:
 ```
 claude plugin validate .
 claude plugin eval .
+claude plugin eval . --model sonnet --runs 1
 ```
 
 Everything the plugin does is in `skills/design/SKILL.md`. When you change it, keep it short, and only add a rule after seeing the same problem twice.

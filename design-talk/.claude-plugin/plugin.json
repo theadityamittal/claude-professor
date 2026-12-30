@@ -1,7 +1,7 @@
 {
   "name": "design-talk",
   "displayName": "Design Talk",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Talk through a system design before any code. Settles the problem and scope, works the hard decisions with you, reviews the result and writes a short design doc. Explains a concept only when a decision needs it.",
   "author": { "name": "Aditya Mittal" },
   "license": "MIT",

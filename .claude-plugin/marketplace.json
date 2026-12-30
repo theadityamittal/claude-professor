@@ -3,12 +3,12 @@
   "owner": {
     "name": "Aditya Mittal"
   },
-  "description": "Talk through a system design before any code.",
+  "description": "Learn system design while you build something real.",
   "plugins": [
     {
       "name": "professor",
       "source": "./",
-      "description": "Problem and scope, hard decisions, review, short design doc. Concepts only when a decision needs one."
+      "description": "Problem and scope, hard decisions, review, short design doc. Each concept is taught when a decision needs it."
     }
   ]
 }

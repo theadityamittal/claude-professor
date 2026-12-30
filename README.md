@@ -1,8 +1,10 @@
 # claude-professor
 
-A Claude Code plugin for working out a system design before you write code. You bring the idea. It settles the problem and scope with you, works through the few decisions that matter, checks the result for what would go wrong, and leaves you with a short design doc to build from.
+**Learn system design while you build something real.** claude-professor is a Claude Code plugin for the talk you should have before you write code. You bring the idea, and it works out the design with you.
 
-You learn the concepts as you go, but only the ones your design needs, in a sentence or two, at the moment a decision turns on them. There are no lessons, no quizzes and no scores.
+On the decisions that matter most, you say what you'd do first. If your idea breaks, it shows you the exact order of events where it breaks, names the concept, and lets you fix it. You learn the ones your design needs, in a sentence or two, at the moment a decision turns on them. There are no lessons, no quizzes and no scores.
+
+You end up with a short design doc to build from, and you can explain why the design is the way it is.
 
 **Version 6 is a rewrite.** Versions up to 5 taught concepts before each design step, scheduled reviews with spaced repetition and kept scores. The lessons used up time and tokens before anything got built, so 6 keeps the design conversation and explains a concept only when a decision needs it. The commands `/whiteboard`, `/analyze-architecture` and `/professor-teach` are gone. Notes that older versions saved on your computer aren't touched or used.
 

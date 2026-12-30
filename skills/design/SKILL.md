@@ -2,6 +2,7 @@
 name: design
 description: Talk through a system design with the user before any code. Use when they want to design, plan or brainstorm a new project, feature or architecture. Settles the problem and scope, works the hard decisions, reviews the result and writes a short design doc.
 argument-hint: "[what you want to build]"
+allowed-tools: Read(~/.claude-professor/**) Edit(~/.claude-professor/**)
 ---
 # Talk through a design
 
@@ -41,6 +42,17 @@ Then show the one or two findings that change the most, and leave one as a quest
 
 ## 4. Finish
 Write the doc, then read it once as the person who has to build it: do any two parts disagree, does each failure have something in the design that handles it, and would each check pass? Fix what doesn't hold. Say where the doc is and that it's worth reading before they build. List the decisions in a few lines, say what you'd still worry about, and ask what they'd change. Answer what they raise, update the doc, then tell them to start the build in a fresh session with the doc, one build step at a time, and to update the doc where the build proves it wrong.
+
+## Memory
+`~/.claude-professor/ideas.md` has one line for each idea this person has met: `name | state | last used | where`. The state is `used` (they reached for it before you named it, even after a wrong first try) or `shown` (you had to name or explain it). Read it at the start without mentioning it. No file is fine. For a small change, leave it alone.
+
+When a decision needs an idea that's in the file:
+- **used, in the last six months**: skip the explanation. Say its name and move on.
+- **anything else**: don't explain yet. Describe the situation and ask what they'd do. If they reach for the idea, move on. If not, remind them in one sentence.
+
+The file says what they met, not what they know today. If they sound lost, explain it, whatever the state. Never bring up an idea this design doesn't need, and never ask a question only to check them.
+
+After the doc, update the file: one line for each idea that changed a decision, five at most. Judge the state by what they did today. If the idea is there under another name, change that line. `where` is two or three general words, with no names of people, clients or companies. Then say in one line what you noted, and that the file is theirs to edit or delete.
 
 ## Rules for every message
 - Stop after you ask something. Never answer your own question in the same message.

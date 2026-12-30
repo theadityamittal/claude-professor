@@ -42,9 +42,18 @@ What happens next:
 
 A small change to an existing project skips all that: one message with one design, and a yes. If you're in a hurry, say "you decide" and it stops asking what you'd do.
 
+## What it remembers
+
+After a design, it notes up to five ideas that changed a decision, one line each, in `~/.claude-professor/ideas.md`. Next time a design needs one of them:
+
+- **You used it on your own recently:** it skips the explanation.
+- **It had to be shown to you, or it's been over six months:** it asks what you'd do first, and reminds you only if you need it.
+
+It never raises an idea your design doesn't need, and there are no scores or review dates. The file stays on your computer, so edit it or delete it whenever you like. Claude Code may ask you before it writes there.
+
 ## What it costs
 
-The whole plugin is one instruction file of about 1,700 tokens, loaded when you start a design. There are no scripts, hooks, servers or background agents, and nothing is stored except the doc it writes in your project.
+The whole plugin is one instruction file of about 2,000 tokens, loaded when you start a design. There are no scripts, hooks, servers or background agents. It stores the doc in your project, and the short list of ideas described above.
 
 ## How it was tested
 
@@ -72,6 +81,10 @@ A follow-up feature added to 11 builds of each kind passed all of its own tests 
 What that says: talking first matters more than which tool you talk with. claude-professor's lead is in the conversation, where more wrong ideas get corrected and more of the reasons land. On the finished code the lead is small, and on the clinic project there was none.
 
 **What changed for 6.0.0.** The docs in the first draft left a builder too much to guess, and it sometimes accepted a user's rule that breaks on a real case, such as counting every month as 30 days. It now tries such rules on a real case, lists its assumptions in the conversation instead of the doc, and is exact about refusals and limits. In four more sessions, two of them on an earlier wording of the doc section, reviewers preferred it in 3 of 4, and the builds passed 157 of 159 checks. Those sessions reused three of the four projects that the changes came from, so treat them as a check that nothing broke, not as proof. Docs for these big changes now run to about 2,000 words, over the target the instructions set.
+
+### The memory
+
+Four sessions with a returning user on the billing project, two with a memory file and two without. She had one idea solid, one half remembered and one forgotten. In four blind pairings, reviewers found the session with the memory better for a returning user in 3 and level in 1. On the whole session they were split: 2 for the memory, 1 against, 1 level. The sessions were no shorter. One was built, and it passed all 40 hidden checks.
 
 ### Earlier: design docs only
 

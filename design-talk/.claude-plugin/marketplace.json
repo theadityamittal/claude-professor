@@ -1,0 +1,12 @@
+{
+  "name": "design-talk",
+  "owner": { "name": "Aditya Mittal" },
+  "description": "Talk through a system design before any code.",
+  "plugins": [
+    {
+      "name": "design-talk",
+      "source": "./",
+      "description": "Problem and scope, hard decisions, review, short design doc. Concepts only when a decision needs one."
+    }
+  ]
+}

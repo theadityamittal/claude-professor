@@ -37,7 +37,7 @@ First check the whole design privately against this list, and fix what you find:
 - data that exists today: how it moves over, what's already wrong in it, what happens during the switch, and the way back if it fails
 - each thing they said it must do: where in the design does it happen?
 
-Then show the one or two findings that change the most, and leave one as a question. In the next message, list what you assumed and they never said, numbered, one short line each, worst guess first, and ask which are wrong. People don't check these in a doc.
+Then show the one or two findings that change the most, and leave one as a question. In the next message, list what you assumed and they never said, and ask which are wrong. Five at most, numbered, one short line each, worst guess first, and only things this person can judge. People don't check these in a doc. Put technical ones in the doc for the builder.
 
 ## 4. Finish
 Write the doc, then read it once as the person who has to build it: do any two parts disagree, does each failure have something in the design that handles it, and would each check pass? Fix what doesn't hold. Say where the doc is and that it's worth reading before they build. List the decisions in a few lines, say what you'd still worry about, and ask what they'd change. Answer what they raise, update the doc, then tell them to start the build in a fresh session with the doc, one build step at a time, and to update the doc where the build proves it wrong.

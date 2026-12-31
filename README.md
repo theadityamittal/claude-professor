@@ -23,7 +23,7 @@ If you already have version 5 or earlier, run these in your terminal instead, th
 
 ```
 claude plugin marketplace update claude-professor
-claude plugin update professor@claude-professor
+claude plugin install professor@claude-professor
 ```
 
 To try it without installing, clone this repository and run `claude --plugin-dir ./claude-professor`.

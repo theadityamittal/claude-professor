@@ -12,18 +12,21 @@ Inside Claude Code the plugin is called `professor`, because plugin names that s
 
 ## Install
 
-To try it from a folder:
-
-```
-claude --plugin-dir ./claude-professor
-```
-
-From GitHub:
+In Claude Code:
 
 ```
 /plugin marketplace add theadityamittal/claude-professor
 /plugin install professor@claude-professor
 ```
+
+If you already have version 5 or earlier, run these in your terminal instead, then restart Claude Code. They move you to the new plugin name:
+
+```
+claude plugin marketplace update claude-professor
+claude plugin update professor@claude-professor
+```
+
+To try it without installing, clone this repository and run `claude --plugin-dir ./claude-professor`.
 
 ## Use
 

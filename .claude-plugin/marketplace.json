@@ -10,5 +10,8 @@
       "source": "./",
       "description": "Problem and scope, hard decisions, review, short design doc. Each concept is taught when a decision needs it."
     }
-  ]
+  ],
+  "renames": {
+    "claude-professor": "professor"
+  }
 }

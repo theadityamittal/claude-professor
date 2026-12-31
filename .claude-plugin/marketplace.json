@@ -3,12 +3,15 @@
   "owner": {
     "name": "Aditya Mittal"
   },
+  "description": "Learn system design while you build something real.",
   "plugins": [
     {
-      "name": "claude-professor",
+      "name": "professor",
       "source": "./",
-      "version": "4.0.0",
-      "description": "Learning layer for AI-assisted development. Domain-agnostic solutions architect with FSRS-driven concept teaching, 407 seed concepts across 18 domains, and dynamic concept management."
+      "description": "Problem and scope, hard decisions, review, short design doc. Each concept is taught when a decision needs it."
     }
-  ]
+  ],
+  "renames": {
+    "claude-professor": "professor"
+  }
 }
